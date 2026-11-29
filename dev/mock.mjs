@@ -1,13 +1,13 @@
 // Teste do plugin sem Medal nem Ulanzi reais.
 // Sobe um Medal falso (22680) e um Ulanzi Studio falso (23906), aperta os botões e salva os SVGs em dev/shots/.
-import { WebSocketServer } from '../node_modules/ws/wrapper.mjs';
+import { WebSocketServer } from '../br.com.meyrx.ulanzi.medal.ulanziPlugin/node_modules/ws/wrapper.mjs';
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const DEV = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(DEV, '..');
+const ROOT = path.join(DEV, '..', 'br.com.meyrx.ulanzi.medal.ulanziPlugin');
 const MEDAL_PORT = 22680, HOST_PORT = 23906;
 
 const out = [];
@@ -45,7 +45,7 @@ medal.on('connection', (ws, req) => {
 // ---- Ulanzi Studio falso
 const host = new WebSocketServer({ port: HOST_PORT, host: '127.0.0.1' });
 let hws;
-const B = 'com.ulanzi.ulanzideck.medal';
+const B = 'br.com.meyrx.medal';
 const keys = { clip: '0_0', screenshot: '1_0', record: '2_0', bookmark: '3_0', status: '4_0', open: '0_1' };
 const sendHost = (cmd, kind, extra = {}) => hws.send(JSON.stringify({ cmd, uuid: `${B}.${kind}`, key: keys[kind], actionid: 'a' + kind, ...extra }));
 host.on('connection', (ws) => {

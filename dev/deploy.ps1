@@ -1,10 +1,12 @@
-# Copia o plugin desta pasta para a pasta de plugins do Ulanzi Studio.
+# Copia o plugin deste repositório para a pasta de plugins do Ulanzi Studio.
 # Uso: powershell -ExecutionPolicy Bypass -File dev\deploy.ps1
 # Feche/reinicie o Ulanzi Studio depois para carregar a versão nova.
 
 $ErrorActionPreference = 'Stop'
-$src  = Split-Path -Parent $PSScriptRoot
-$dest = Join-Path $env:APPDATA 'Ulanzi\UlanziDeck\Plugins\com.ulanzi.medal.ulanziPlugin'
+$pkg     = 'br.com.meyrx.ulanzi.medal.ulanziPlugin'
+$src     = Join-Path (Split-Path -Parent $PSScriptRoot) $pkg
+$plugins = Join-Path $env:APPDATA 'Ulanzi\UlanziDeck\Plugins'
+$dest    = Join-Path $plugins $pkg
 
 New-Item -ItemType Directory -Force $dest | Out-Null
 
@@ -14,7 +16,13 @@ if ($LASTEXITCODE -ge 8) { throw "robocopy falhou (código $LASTEXITCODE)" }
 
 if (-not (Test-Path (Join-Path $dest 'node_modules\ws'))) {
     Push-Location $dest
-    try { npm install --omit=dev } finally { Pop-Location }
+    try { npm install --omit=dev --no-audit --no-fund } finally { Pop-Location }
+}
+
+# Versão antiga com outro ID: as duas disputariam a conexão com o Medal.
+$old = Join-Path $plugins 'com.ulanzi.medal.ulanziPlugin'
+if (Test-Path $old) {
+    Write-Warning "A versão antiga ainda está instalada em $old. Feche o Ulanzi Studio e remova essa pasta."
 }
 
 Write-Host "Plugin enviado para $dest"

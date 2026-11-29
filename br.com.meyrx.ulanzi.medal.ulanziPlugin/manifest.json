@@ -10,7 +10,7 @@
   "Type": "JavaScript",
   "SupportedInMultiActions": false,
   "PrivateAPI": true,
-  "UUID": "com.ulanzi.ulanzideck.medal",
+  "UUID": "br.com.meyrx.medal",
   "Actions": [
     {
       "Name": "Clip",
@@ -19,7 +19,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/clip.svg" }],
       "Tooltip": "Salva um clip dos últimos momentos",
-      "UUID": "com.ulanzi.ulanzideck.medal.clip",
+      "UUID": "br.com.meyrx.medal.clip",
       "SupportedInMultiActions": false
     },
     {
@@ -28,7 +28,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/screenshot.svg" }],
       "Tooltip": "Tira um print do jogo",
-      "UUID": "com.ulanzi.ulanzideck.medal.screenshot",
+      "UUID": "br.com.meyrx.medal.screenshot",
       "SupportedInMultiActions": false
     },
     {
@@ -37,7 +37,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/record.svg" }],
       "Tooltip": "Inicia/para a gravação longa. Mostra REC piscando e o tempo gravado.",
-      "UUID": "com.ulanzi.ulanzideck.medal.record",
+      "UUID": "br.com.meyrx.medal.record",
       "SupportedInMultiActions": false
     },
     {
@@ -46,7 +46,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/bookmark.svg" }],
       "Tooltip": "Marca um momento na gravação longa",
-      "UUID": "com.ulanzi.ulanzideck.medal.bookmark",
+      "UUID": "br.com.meyrx.medal.bookmark",
       "SupportedInMultiActions": false
     },
     {
@@ -55,7 +55,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/status.svg" }],
       "Tooltip": "Mostra se o Medal está pronto, gravando ou offline",
-      "UUID": "com.ulanzi.ulanzideck.medal.status",
+      "UUID": "br.com.meyrx.medal.status",
       "SupportedInMultiActions": false
     },
     {
@@ -64,7 +64,7 @@
       "state": 0,
       "States": [{ "Image": "assets/icons/open.svg" }],
       "Tooltip": "Abre o Medal ou traz a janela para frente",
-      "UUID": "com.ulanzi.ulanzideck.medal.open",
+      "UUID": "br.com.meyrx.medal.open",
       "SupportedInMultiActions": false
     }
   ],

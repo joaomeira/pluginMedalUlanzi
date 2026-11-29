@@ -21,14 +21,17 @@ Plugin para o **Ulanzi Studio** (Ulanzi Deck D200 e compatíveis) que controla o
 
 ## Instalação
 
-1. Baixe este repositório (botão **Code → Download ZIP**) ou clone.
-2. Copie a pasta `com.ulanzi.medal.ulanziPlugin` para:
+Pela [Ulanzi Community Store](https://ulanzicommunitystore.narlei.com), ou manualmente:
+
+1. Baixe o `br.com.meyrx.ulanzi.medal.ulanziPlugin.zip` da [última release](https://github.com/joaomeira/pluginMedalUlanzi/releases/latest).
+2. Extraia a pasta `br.com.meyrx.ulanzi.medal.ulanziPlugin` (com esse nome exato) para:
    ```
    %APPDATA%\Ulanzi\UlanziDeck\Plugins\
    ```
-   (se baixou o ZIP, a pasta precisa ter exatamente esse nome)
 3. Feche o Ulanzi Studio pela bandeja do Windows e abra de novo.
 4. Arraste os botões da categoria **Medal** para o seu deck.
+
+O zip da release já vem com as dependências. Se usar o código direto do repositório, rode `npm install` dentro de `br.com.meyrx.ulanzi.medal.ulanziPlugin`.
 
 ## Como funciona
 
@@ -40,18 +43,30 @@ Observações:
 
 ## Desenvolvimento
 
+O plugin fica em `br.com.meyrx.ulanzi.medal.ulanziPlugin/`:
+
 - `plugin/app.js` — serviço principal (eventos do Ulanzi e desenho dos botões)
 - `plugin/medal.js` — cliente do servidor do Medal
 - `plugin/icons.js` — ícones gerados em SVG
 - `property-inspector/` — tela de configuração do Clip
 
-Teste sem o Medal nem o Ulanzi reais (precisa de Node.js):
+Primeiro rode `npm install` dentro de `br.com.meyrx.ulanzi.medal.ulanziPlugin/`. Teste sem o Medal nem o Ulanzi reais (precisa de Node.js):
 ```
 node dev/mock.mjs
 ```
 Sobe um Medal e um Ulanzi falsos em outras portas, aperta todos os botões e salva os SVGs de cada etapa em `dev/shots/`.
 
-Depois de mudar o código, reinicie o Ulanzi Studio para carregar a nova versão.
+Para instalar a versão do repositório no seu Ulanzi Studio:
+```
+powershell -ExecutionPolicy Bypass -File dev\deploy.ps1
+```
+Depois reinicie o Ulanzi Studio para carregar a nova versão.
+
+`node dev/store-images.mjs` gera as imagens da loja em `resources/` a partir de `dev/shots/`.
+
+### Publicar uma versão nova
+
+Suba o `Version` no `manifest.json` e faça push na `main`. O GitHub Actions cria a release `vX.Y.Z` com o zip, e a loja pega a atualização sozinha.
 
 ## Créditos
 

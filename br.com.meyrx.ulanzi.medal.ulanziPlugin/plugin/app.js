@@ -7,7 +7,7 @@ import UlanziApi from './ulanzi-api/index.js';
 import MedalClient from './medal.js';
 import * as icons from './icons.js';
 
-const PLUGIN_UUID = 'com.ulanzi.ulanzideck.medal';
+const PLUGIN_UUID = 'br.com.meyrx.medal';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ---- log em arquivo (pasta do plugin) para facilitar diagnóstico -------------

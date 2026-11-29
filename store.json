@@ -1,0 +1,11 @@
+{
+  "cover": "resources/cover.png",
+  "screenshots": [
+    "resources/screenshot-gravando.png",
+    "resources/screenshot-clip.png",
+    "resources/screenshot-status.png"
+  ],
+  "longDescription": "Controle o **Medal.tv** pelo Ulanzi Deck, com o estado do Medal ao vivo em cada botão.\n\n- **Clip**: salva os últimos momentos (duração configurável) e mostra salvando, salvo ou o motivo do erro.\n- **Gravação longa**: inicia e para, com REC piscando e o tempo gravado.\n- **Marcador**: marca um momento durante a gravação longa.\n- **Print**: tira um screenshot do jogo.\n- **Status**: pronto, gravando, sem jogo ou offline, com o nome do jogo.\n- **Abrir Medal**: abre o Medal ou traz a janela para a frente.\n\nRequer Windows 10/11 e o app desktop do Medal aberto. Usa o servidor local de controladores do Medal (o mesmo do plugin oficial para Stream Deck), que aceita um controlador por vez.\n\nProjeto não oficial, sem vínculo com Medal ou Ulanzi.",
+  "deviceTypes": ["deck"],
+  "tags": ["medal", "gaming", "clips", "recording", "screenshot", "streaming"]
+}
