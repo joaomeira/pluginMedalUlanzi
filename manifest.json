@@ -1,6 +1,6 @@
 {
   "Version": "1.0.0",
-  "Author": "jhowt",
+  "Author": "João Victor Meira",
   "Name": "Medal",
   "Description": "Controle o Medal.tv: clip, print, gravação longa com REC e timer ao vivo, marcador e status.",
   "Icon": "assets/icons/plugin.svg",
