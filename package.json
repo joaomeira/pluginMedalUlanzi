@@ -1,0 +1,14 @@
+{
+  "name": "ulanzi-medal-plugin",
+  "version": "1.0.0",
+  "description": "Medal.tv para Ulanzi Studio: clip, screenshot, gravação longa com estado ao vivo",
+  "type": "module",
+  "main": "plugin/app.js",
+  "scripts": {
+    "start": "node plugin/app.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "8.18.0"
+  }
+}

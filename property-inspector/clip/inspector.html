@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+  <title>Clip</title>
+  <link rel="stylesheet" href="../../libs/css/uspi.css">
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector">
+      <div class="uspi-item">
+        <div class="uspi-item-label">Duração</div>
+        <select class="uspi-item-value select" name="length" id="length">
+          <option value="">Padrão do Medal</option>
+        </select>
+      </div>
+    </form>
+    <div class="uspi-item" style="opacity:.7;font-size:11px;line-height:1.4">
+      As durações vêm das teclas de clip configuradas no Medal (Configurações &gt; Atalhos).
+    </div>
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/timers.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanziApi.js"></script>
+  <script>
+    let SETTINGS = {};
+    let form;
+    const sel = () => document.getElementById('length');
+
+    function fillLengths(list) {
+      const s = sel();
+      const current = SETTINGS.length || '';
+      s.innerHTML = '<option value="">Padrão do Medal</option>';
+      const all = new Set((list || []).map(Number).filter(n => n > 0));
+      if (current) all.add(Number(current));
+      [...all].sort((a, b) => a - b).forEach(n => {
+        const o = document.createElement('option');
+        o.value = String(n);
+        o.textContent = n >= 60 ? `${Math.floor(n / 60)} min${n % 60 ? ' ' + (n % 60) + 's' : ''}` : `${n} segundos`;
+        s.appendChild(o);
+      });
+      s.value = current;
+    }
+
+    $UD.connect();
+    $UD.onConnected(() => {
+      form = document.querySelector('#property-inspector');
+      document.querySelector('.uspi-wrapper').classList.remove('hidden');
+      fillLengths([]);
+      $UD.sendToPlugin({ type: 'getClipLengths' });
+      form.addEventListener('input', Utils.debounce(() => {
+        SETTINGS = { ...SETTINGS, ...Utils.getFormValue(form) };
+        $UD.sendParamFromPlugin(SETTINGS);
+      }));
+    });
+    const load = (j) => { if (j && j.param) { SETTINGS = j.param; if (form) sel().value = SETTINGS.length || ''; } };
+    $UD.onAdd(load);
+    $UD.onParamFromApp(load);
+    $UD.onSendToPropertyInspector((j) => {
+      const p = j.payload || j.param || {};
+      if (p.type === 'clipLengths') fillLengths(p.clipLengths);
+    });
+  </script>
+</body>
+</html>

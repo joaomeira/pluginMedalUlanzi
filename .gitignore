@@ -1,0 +1,10 @@
+# arquivos locais
+medal-plugin.log
+dev/shots/
+
+# dependências (instalar com npm install)
+node_modules/
+
+# sistema
+.DS_Store
+Thumbs.db

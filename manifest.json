@@ -1,0 +1,77 @@
+{
+  "Version": "1.0.0",
+  "Author": "jhowt",
+  "Name": "Medal",
+  "Description": "Controle o Medal.tv: clip, print, gravação longa com REC e timer ao vivo, marcador e status.",
+  "Icon": "assets/icons/plugin.svg",
+  "Category": "Medal",
+  "CategoryIcon": "assets/icons/category.svg",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "SupportedInMultiActions": false,
+  "PrivateAPI": true,
+  "UUID": "com.ulanzi.ulanzideck.medal",
+  "Actions": [
+    {
+      "Name": "Clip",
+      "Icon": "assets/icons/clip.svg",
+      "PropertyInspectorPath": "property-inspector/clip/inspector.html",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/clip.svg" }],
+      "Tooltip": "Salva um clip dos últimos momentos",
+      "UUID": "com.ulanzi.ulanzideck.medal.clip",
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Screenshot",
+      "Icon": "assets/icons/screenshot.svg",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/screenshot.svg" }],
+      "Tooltip": "Tira um print do jogo",
+      "UUID": "com.ulanzi.ulanzideck.medal.screenshot",
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Gravação longa",
+      "Icon": "assets/icons/record.svg",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/record.svg" }],
+      "Tooltip": "Inicia/para a gravação longa. Mostra REC piscando e o tempo gravado.",
+      "UUID": "com.ulanzi.ulanzideck.medal.record",
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Marcador",
+      "Icon": "assets/icons/bookmark.svg",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/bookmark.svg" }],
+      "Tooltip": "Marca um momento na gravação longa",
+      "UUID": "com.ulanzi.ulanzideck.medal.bookmark",
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Status",
+      "Icon": "assets/icons/status.svg",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/status.svg" }],
+      "Tooltip": "Mostra se o Medal está pronto, gravando ou offline",
+      "UUID": "com.ulanzi.ulanzideck.medal.status",
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Abrir Medal",
+      "Icon": "assets/icons/open.svg",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/open.svg" }],
+      "Tooltip": "Abre o Medal ou traz a janela para frente",
+      "UUID": "com.ulanzi.ulanzideck.medal.open",
+      "SupportedInMultiActions": false
+    }
+  ],
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "10" }
+  ],
+  "Software": {
+    "MinVersion": "2.1.4"
+  }
+}
