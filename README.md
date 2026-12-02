@@ -1,5 +1,7 @@
 # Medal para Ulanzi Studio
 
+[![Available on Ulanzi Community Store](https://raw.githubusercontent.com/narlei/ulanzicommunitystore/main/docs/badges/ulanzi-community-store.svg)](https://ulanzicommunitystore.narlei.com)
+
 Plugin para o **Ulanzi Studio** (Ulanzi Deck D200 e compatíveis) que controla o **Medal.tv** e mostra o estado ao vivo nos botões: REC piscando com o tempo de gravação, pronto, sem jogo, offline.
 
 ## Botões
